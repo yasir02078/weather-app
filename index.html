@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#4facfe,#00f2fe);
+        }
+
+        .weather-card{
+            width:350px;
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .weather-card h1{
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        .search-box{
+            display:flex;
+            gap:10px;
+            margin-bottom:20px;
+        }
+
+        .search-box input{
+            flex:1;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            outline:none;
+            background:#f1f1f1;
+            font-size:16px;
+        }
+
+        .search-box button{
+            padding:12px 18px;
+            border:none;
+            border-radius:10px;
+            background:#007bff;
+            color:white;
+            cursor:pointer;
+            font-size:16px;
+            transition:0.3s;
+        }
+
+        .search-box button:hover{
+            background:#0056b3;
+        }
+
+        .loader{
+            width:50px;
+            height:50px;
+            border:5px solid lightgray;
+            border-top:5px solid #007bff;
+            border-radius:50%;
+            animation:spin 1s linear infinite;
+            margin:20px auto;
+            display:none;
+        }
+
+        @keyframes spin{
+            100%{
+                transform:rotate(360deg);
+            }
+        }
+
+        .weather-info{
+            margin-top:20px;
+        }
+
+        .weather-info h2{
+            color:#333;
+            margin-bottom:10px;
+        }
+
+        .weather-info p{
+            font-size:28px;
+            color:#007bff;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="weather-card">
+
+        <h1>🌤 Weather App</h1>
+
+        <div class="search-box">
+
+            <input type="text"
+                   id="city-input"
+                   placeholder="Enter city name">
+
+            <button id="btn">Search</button>
+
+        </div>
+
+        <div class="loader" id="loader"></div>
+
+        <div class="weather-info">
+
+           WEATHER:  <h2 id="country"></h2>
+
+            <p id="temp">See Here</p>
+
+        </div>
+
+    </div>
+
+<script>
+
+const btn = document.getElementById('btn');
+
+btn.addEventListener('click', () => {
+
+    const cityName =
+        document.getElementById('city-input').value;
+
+    getCityWeather(cityName);
+
+});
+
+async function getCityWeather(city){
+
+    const loader = document.getElementById('loader');
+
+    loader.style.display = 'block';
+
+    try{
+
+        const weather = await fetch(
+        `http://api.weatherapi.com/v1/current.json?key=f4420c324e824435ab8143414260605&q=${city}&aqi=yes`
+        );
+
+        const data = await weather.json();
+
+        document.getElementById('country').innerText =
+            data.location.country;
+
+        document.getElementById('temp').innerText =
+            data.current.temp_c + " °C";
+
+    }
+    catch(error){
+
+        alert("City not found");
+
+    }
+
+    loader.style.display = 'none';
+
+}
+
+</script>
+
+</body>
+</html>
